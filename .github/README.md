@@ -112,10 +112,10 @@ wget -O /usr/bin/install.sh https://ghfast.top/https://raw.githubusercontent.com
 
 使用了下列编译参数，精简了tailscale，详见[Makefile](../package/tailscale/Makefile)：
 
-* **[TAGS](../package/tailscale/Makefile#L31)**:  
+* **[TAGS](../package/tailscale/Makefile#L33)**:  
 
 ``` text
-ts_include_cli,ts_omit_aws,ts_omit_bird,ts_omit_completion,ts_omit_kube,ts_omit_systray,ts_omit_taildrop,ts_omit_tap,ts_omit_tpm,ts_omit_relayserver,ts_omit_capture,ts_omit_syspolicy,ts_omit_debugeventbus,ts_omit_webclient
+ts_include_cli,ts_omit_aws,ts_omit_bird,ts_omit_completion,ts_omit_kube,ts_omit_systray,ts_omit_taildrop,ts_omit_tap,ts_omit_tpm,ts_omit_capture,ts_omit_syspolicy,ts_omit_debugeventbus,ts_omit_webclient
 ```
 
 * **[LDFLAGS](../package/tailscale/Makefile#L29)**:
@@ -124,7 +124,7 @@ ts_include_cli,ts_omit_aws,ts_omit_bird,ts_omit_completion,ts_omit_kube,ts_omit_
 -s -w
 ```
 
-使用了[UPX](https://upx.github.io/)二进制文件压缩技术，并使用了以下参数，详见[Makefile](../package/tailscale/Makefile#L65-L74)：
+使用了[UPX](https://upx.github.io/)二进制文件压缩技术，并使用了以下参数，详见[Makefile](../package/tailscale/Makefile#L67-L76)：
 
 ``` text
 --best --lzma
@@ -136,6 +136,7 @@ ts_include_cli,ts_omit_aws,ts_omit_bird,ts_omit_completion,ts_omit_kube,ts_omit_
 
 * **持久安装**：代替手动下载ipk包或apk包到设备，使用 `opkg install` 或 `apk add` 进行安装；  
 * **临时安装**：下载二进制可执行文件至设备 `/tmp` 目录下，并在 `/usr/sbin` 目录下创建脚本连接；
+* **断线保护**：安装/更新/切换在独立后台会话执行，SSH/Tailscale 连接中途断开不会中断安装；完整日志见 `/tmp/tailscale-install.log`；
 
 以上两点，可详查于[install.sh](../install.sh)
 

@@ -100,10 +100,10 @@ For easier usage with minimal CLI interaction, you may optionally use the commun
 The following build options are used to minimize Tailscale.
 See [Makefile](../package/tailscale/Makefile) for details:
 
-* **[TAGS](../package/tailscale/Makefile#L31)**:
+* **[TAGS](../package/tailscale/Makefile#L33)**:
 
 ```
-ts_include_cli,ts_omit_aws,ts_omit_bird,ts_omit_completion,ts_omit_kube,ts_omit_systray,ts_omit_taildrop,ts_omit_tap,ts_omit_tpm,ts_omit_relayserver,ts_omit_capture,ts_omit_syspolicy,ts_omit_debugeventbus,ts_omit_webclient
+ts_include_cli,ts_omit_aws,ts_omit_bird,ts_omit_completion,ts_omit_kube,ts_omit_systray,ts_omit_taildrop,ts_omit_tap,ts_omit_tpm,ts_omit_capture,ts_omit_syspolicy,ts_omit_debugeventbus,ts_omit_webclient
 ```
 
 * **[LDFLAGS](../package/tailscale/Makefile#L29)**:
@@ -124,6 +124,7 @@ Binary compression is performed using [UPX](https://upx.github.io/) with:
 
 * **Persistent installation**: Automatically downloads ipk/apk packages and installs them using `opkg install` or `apk add`
 * **Temporary installation**: Downloads the binary executable to `/tmp` and creates a script symlink in `/usr/sbin`
+* **Disconnect protection**: installs/updates/switches run in a detached background session — an SSH/Tailscale connection drop does not interrupt the install (full log: `/tmp/tailscale-install.log`)
 
 For details, see [install_en.sh](../install_en.sh)
 
